@@ -34,8 +34,8 @@ void main_function(char arch[], char escala_grises[], char fliped[]){
 
     ancho = (long)cabecera[20] * 65536 + (long)cabecera[19] * 256 + (long)cabecera[18];
     alto = (long)cabecera[24] * 65536 + (long)cabecera[23] * 256 + (long)cabecera[22];
-    printf("largo img %li\n", alto);//NOT OK
-    printf("ancho img %li\n", ancho);//OK
+    printf("largo img %li\n", alto);
+    printf("ancho img %li\n", ancho);
 
     int alto_N = 3000;
     int ancho_N = ancho;
