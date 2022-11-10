@@ -5,6 +5,9 @@ Desarrollar un programa en C usando OpenMP que realice el efecto espejo con 20 d
 Como evidencia de la actividad deberá entregar un reporte en github que muestre los resultados obtenidos. Muestre como define la repartición de tareas entre los threads. Su programa debe usar siempre funciones (modular)
 
 ## Descripción del código
+El código elaborado para esta práctica funciona mediante la paralelización a nivel de tareas (en donde se paralelizan 2 tareas, las cuales se explican en el código) para un mejor procesamiento, dicha paralelización fue elaborada con 1 solo thread, lo cual puede no parecer lo más óptimo, pero esta decisión se tomó con base en la calidad que se quiso conservar de la imagen, ya que si se aumentaba el número de threads esta podía llegar a tener una cantidad bastante alta de ruido, lo cual se traduce una pérdida del significado de la imagen original. Siguiendo con la descripción, posteriormente se logró aplicar los efectos deseados sobre cada una de las imágenes mediante el llamado de una función que realiza lo necesario, y para finalizar, mediante un arreglo que contiene los nombres de los archivos de las imágenes podemos acceder a cada uno de estos y aplicar la función que convierte a escala de grises, así como también a la función que hace el efecto de espejo a esta imagen transformada en escala de grises.
+
+El código utilizado a continuación:
 
 ```c
 #include <stdio.h>
@@ -34,9 +37,8 @@ void main_function(char arch[], char escala_grises[], char fliped[]){
     printf("largo img %li\n", alto);//NOT OK
     printf("ancho img %li\n", ancho);//OK
 
-    //DIMENSIONES MANUALES
-    int alto_N = 3000;//650 / 2757
-    int ancho_N = ancho; //1200 / 4096
+    int alto_N = 3000;
+    int ancho_N = ancho;
     long dimension_vector =  ancho_N * alto_N; //Cantidad total de pixeles RGB
 
     //Se reserva memoria considerando que cada pixel es RGB y ocupa 8 bits
@@ -50,7 +52,6 @@ void main_function(char arch[], char escala_grises[], char fliped[]){
         exit(0);
     }
 
-//Uso de clausulas para eliminar "Race condition"
     omp_set_num_threads(1);
     #pragma omp parallel
     {
@@ -127,6 +128,8 @@ int main() {
 }
 ```
 ## Resultados obtenidos
+
+Tal y como se puede observar en las capturas de pantalla de abajo, tenemos 20 imágenes originales de tamaño 2880*2880, y dichas imágenes a su vez tienen una versión en escala de grises y una versión con la misma escala de grises pero con el efecto de espejo, por lo cual podemos decir que el objetivo de la práctica fue logrado.
 
 ![primera_parte](https://user-images.githubusercontent.com/100893800/201078911-9e4a4845-2d5d-4ff5-b203-4abc63ecd9e4.png)
 
